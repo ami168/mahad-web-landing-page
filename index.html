@@ -1,0 +1,799 @@
+<!doctype html>
+<html lang="id" class="scroll-smooth">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Pesantren Mahasiswa IPB - Ma'had Jawi</title>
+    <meta
+      name="description"
+      content="Pondok Pesantren Mahasiswa Ma'had Jawi IPB adalah pesantren mahasiswa IPB di kawasan Dramaga untuk pembinaan ilmu, karakter, dan pengabdian."
+    >
+    <link rel="icon" type="image/png" href="assets/logo-mahad-jawi-ipb.png">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      @keyframes slide-up {
+        from {
+          opacity: 0;
+          transform: translateY(32px);
+        }
+
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .page-animate {
+        opacity: 0;
+        transform: translateY(32px);
+      }
+
+      .hero-animate,
+      .page-animate.is-visible {
+        animation: slide-up 0.8s ease-out both;
+      }
+
+      .content-paragraph {
+        text-align: justify;
+        text-align-last: left;
+        hyphens: auto;
+      }
+
+      .facility-slide {
+        display: none;
+      }
+
+      .facility-slide.is-active {
+        display: block;
+        animation: slide-up 0.45s ease-out both;
+      }
+
+      .section-glow {
+        position: relative;
+        overflow: hidden;
+      }
+
+      .section-glow::before {
+        content: "";
+        position: absolute;
+        inset: auto -10% -35% auto;
+        width: 28rem;
+        height: 28rem;
+        border-radius: 9999px;
+        background: rgba(111, 191, 115, 0.12);
+        filter: blur(80px);
+        pointer-events: none;
+      }
+
+      .section-glow > * {
+        position: relative;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .hero-animate,
+        .page-animate {
+          animation: none;
+          opacity: 1;
+          transform: none;
+        }
+      }
+    </style>
+  </head>
+  <body class="overflow-x-hidden bg-white text-slate-700 antialiased">
+    <header class="sticky top-0 z-50 border-b border-slate-100 bg-white/95 backdrop-blur">
+      <div class="relative mx-auto flex max-w-6xl items-center justify-between gap-6 px-6 py-4 lg:py-5">
+        <a
+          href="#beranda"
+          class="flex min-w-0 items-center gap-3 text-base font-bold tracking-wide text-[#0F3D2E]"
+          aria-label="Pondok Pesantren Mahasiswa Ma'had Jawi IPB"
+        >
+          <img
+            src="assets/logo-mahad-jawi-ipb.png"
+            alt="Logo Ma'had Jawi IPB"
+            class="h-11 w-11 shrink-0 rounded-full object-contain lg:h-12 lg:w-12"
+          >
+          <span class="truncate">Ma'had Jawi IPB</span>
+        </a>
+
+        <button
+          type="button"
+          class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-slate-100 text-[#0F3D2E] shadow-sm transition hover:bg-[#0F3D2E] hover:text-white focus:outline-none focus:ring-2 focus:ring-[#6FBF73]/50 lg:hidden"
+          aria-label="Buka menu navigasi"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+          data-mobile-menu-button
+        >
+          <svg class="h-6 w-6" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path data-menu-icon-open d="M4 7h16"></path>
+            <path data-menu-icon-open d="M4 12h16"></path>
+            <path data-menu-icon-open d="M4 17h16"></path>
+            <path class="hidden" data-menu-icon-close d="M6 6l12 12"></path>
+            <path class="hidden" data-menu-icon-close d="M18 6L6 18"></path>
+          </svg>
+        </button>
+
+        <nav class="hidden lg:block" aria-label="Navigasi utama desktop">
+          <ul class="flex items-center justify-end gap-8 text-sm font-medium text-slate-600">
+            <li>
+              <a class="group relative inline-flex py-2 transition hover:-translate-y-0.5 hover:text-[#0F3D2E]" href="#beranda">
+                Beranda
+                <span class="absolute inset-x-0 -bottom-0.5 h-0.5 origin-left scale-x-0 rounded-full bg-[#6FBF73] transition-transform duration-300 group-hover:scale-x-100"></span>
+              </a>
+            </li>
+            <li>
+              <a class="group relative inline-flex py-2 transition hover:-translate-y-0.5 hover:text-[#0F3D2E]" href="#profil">
+                Profil
+                <span class="absolute inset-x-0 -bottom-0.5 h-0.5 origin-left scale-x-0 rounded-full bg-[#6FBF73] transition-transform duration-300 group-hover:scale-x-100"></span>
+              </a>
+            </li>
+            <li>
+              <a class="group relative inline-flex py-2 transition hover:-translate-y-0.5 hover:text-[#0F3D2E]" href="#program">
+                Program
+                <span class="absolute inset-x-0 -bottom-0.5 h-0.5 origin-left scale-x-0 rounded-full bg-[#6FBF73] transition-transform duration-300 group-hover:scale-x-100"></span>
+              </a>
+            </li>
+            <li>
+              <a class="group relative inline-flex py-2 transition hover:-translate-y-0.5 hover:text-[#0F3D2E]" href="#fasilitas">
+                Fasilitas
+                <span class="absolute inset-x-0 -bottom-0.5 h-0.5 origin-left scale-x-0 rounded-full bg-[#6FBF73] transition-transform duration-300 group-hover:scale-x-100"></span>
+              </a>
+            </li>
+            <li>
+              <a class="group relative inline-flex py-2 transition hover:-translate-y-0.5 hover:text-[#0F3D2E]" href="#galeri">
+                Galeri
+                <span class="absolute inset-x-0 -bottom-0.5 h-0.5 origin-left scale-x-0 rounded-full bg-[#6FBF73] transition-transform duration-300 group-hover:scale-x-100"></span>
+              </a>
+            </li>
+            <li>
+              <a class="group relative inline-flex py-2 transition hover:-translate-y-0.5 hover:text-[#0F3D2E]" href="#kontak">
+                Kontak
+                <span class="absolute inset-x-0 -bottom-0.5 h-0.5 origin-left scale-x-0 rounded-full bg-[#6FBF73] transition-transform duration-300 group-hover:scale-x-100"></span>
+              </a>
+            </li>
+          </ul>
+        </nav>
+
+        <nav
+          id="mobile-menu"
+          class="absolute inset-x-6 top-full mt-3 hidden rounded-2xl border border-slate-100 bg-white/95 p-3 text-sm font-semibold text-slate-700 shadow-xl backdrop-blur lg:hidden"
+          aria-label="Navigasi utama mobile"
+          data-mobile-menu
+        >
+          <ul class="grid gap-1">
+            <li>
+              <a class="block rounded-xl px-4 py-3 transition hover:bg-[#F2F8F4] hover:text-[#0F3D2E]" href="#beranda">Beranda</a>
+            </li>
+            <li>
+              <a class="block rounded-xl px-4 py-3 transition hover:bg-[#F2F8F4] hover:text-[#0F3D2E]" href="#profil">Profil</a>
+            </li>
+            <li>
+              <a class="block rounded-xl px-4 py-3 transition hover:bg-[#F2F8F4] hover:text-[#0F3D2E]" href="#program">Program</a>
+            </li>
+            <li>
+              <a class="block rounded-xl px-4 py-3 transition hover:bg-[#F2F8F4] hover:text-[#0F3D2E]" href="#fasilitas">Fasilitas</a>
+            </li>
+            <li>
+              <a class="block rounded-xl px-4 py-3 transition hover:bg-[#F2F8F4] hover:text-[#0F3D2E]" href="#galeri">Galeri</a>
+            </li>
+            <li>
+              <a class="block rounded-xl px-4 py-3 transition hover:bg-[#F2F8F4] hover:text-[#0F3D2E]" href="#kontak">Kontak</a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="beranda">
+      <section class="section-glow relative overflow-hidden bg-gradient-to-br from-white via-[#F6FBF7] to-white py-24 md:py-32" aria-labelledby="hero-title">
+        <div class="pointer-events-none absolute inset-0">
+          <div class="absolute inset-0 bg-gradient-to-br from-white via-white/95 to-white"></div>
+          <img
+            src="assets/logo-mahad-jawi-ipb.png"
+            alt=""
+            class="absolute left-1/2 top-1/2 h-[34rem] w-[34rem] -translate-x-1/2 -translate-y-1/2 rounded-full object-contain opacity-[0.06] blur-[1px] md:left-[38%] md:h-[42rem] md:w-[42rem]"
+            aria-hidden="true"
+          >
+        </div>
+
+        <div class="relative mx-auto grid max-w-6xl gap-12 px-6 md:grid-cols-[1.4fr_0.6fr] md:items-center">
+          <div class="relative max-w-3xl">
+            <h1 id="hero-title" class="hero-animate text-4xl font-bold leading-tight text-[#0F3D2E] md:text-6xl">
+              Pesantren Mahasiswa IPB - Ma'had Jawi
+            </h1>
+            <p class="content-paragraph hero-animate mt-6 max-w-2xl text-lg leading-8 text-slate-700" style="animation-delay: 0.12s;">
+              Lingkungan pembinaan islami bagi mahasiswa IPB yang ingin bertumbuh
+              dalam ilmu, adab, kemandirian, dan kepedulian sosial.
+            </p>
+            <p class="hero-animate mt-4 text-base font-medium text-[#0F3D2E]" style="animation-delay: 0.22s;">
+              Berlokasi &plusmn;1,5 km dari Kampus IPB Dramaga
+            </p>
+            <p class="hero-animate mt-8 flex flex-col gap-3 sm:flex-row" style="animation-delay: 0.32s;">
+              <a
+                class="inline-flex items-center justify-center rounded-xl bg-[#0F3D2E] px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:scale-[1.02] hover:bg-[#0b3024] hover:shadow-lg"
+                href="#pendaftaran"
+              >
+                Daftar Sekarang
+              </a>
+              <a
+                class="inline-flex items-center justify-center rounded-xl border border-[#0F3D2E] px-6 py-3 text-sm font-semibold text-[#0F3D2E] transition hover:scale-[1.02] hover:bg-white hover:shadow-md"
+                href="#program"
+              >
+                Lihat Program
+              </a>
+            </p>
+          </div>
+          <div class="hero-animate relative mx-auto w-full max-w-sm md:max-w-md" style="animation-delay: 0.42s;">
+            <div class="relative overflow-hidden rounded-3xl bg-white shadow-md">
+              <img
+                src="assets/ipb-university-koin-kebanggaan.jfif"
+                alt="Mahasiswa IPB University"
+                class="h-72 w-full object-cover md:h-96"
+              >
+              <div class="absolute inset-0 bg-gradient-to-t from-[#0F3D2E]/45 via-white/5 to-white/35"></div>
+            </div>
+            <img
+              src="assets/logo-mahad-jawi-ipb.png"
+              alt="Logo Pondok Pesantren Mahasiswa Ma'had Jawi IPB"
+              class="absolute -bottom-6 -left-4 h-24 w-24 rounded-full bg-white object-contain p-2 shadow-md ring-4 ring-white md:h-28 md:w-28"
+            >
+          </div>
+        </div>
+      </section>
+
+      <section id="profil" class="section-glow bg-gradient-to-br from-white via-white to-[#F2F8F4] py-20" aria-labelledby="tentang-title">
+        <div class="mx-auto grid max-w-6xl gap-10 px-6 md:grid-cols-2 md:items-center">
+          <div class="page-animate flex h-full flex-col justify-center" style="animation-delay: 0.08s;">
+            <h2 id="tentang-title" class="text-3xl font-bold text-[#0F3D2E] md:text-4xl">
+              Tentang Ma'had Jawi
+            </h2>
+            <p class="content-paragraph mt-5 max-w-2xl text-lg leading-8 text-slate-700">
+              Ma'had Jawi hadir sebagai ruang belajar dan tinggal yang mendukung
+              mahasiswa IPB menyeimbangkan kehidupan akademik, pembinaan keislaman,
+              dan pembentukan karakter. Saat ini, program mukim difokuskan untuk
+              santri putra dengan pendampingan yang dekat dan terarah.
+            </p>
+          </div>
+          <div class="page-animate relative overflow-hidden rounded-3xl bg-white shadow-md" style="animation-delay: 0.18s;">
+            <img
+              src="assets/ngaji-mahad-jawi.jpg"
+              alt="Kegiatan kajian santri Ma'had Jawi"
+              class="h-80 w-full object-cover md:h-[28rem]"
+            >
+            <div class="absolute inset-0 bg-gradient-to-t from-[#0F3D2E]/35 via-transparent to-white/10"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-glow border-y border-slate-100 bg-gradient-to-br from-[#F7FAF8] via-white to-[#EEF7F1] py-20" aria-labelledby="visi-misi-title">
+        <div class="mx-auto max-w-6xl px-6">
+          <h2 id="visi-misi-title" class="page-animate text-3xl font-bold text-[#0F3D2E] md:text-4xl">
+            Visi &amp; Misi
+          </h2>
+
+          <div class="mt-10 grid gap-6 md:grid-cols-2">
+            <section class="page-animate rounded-xl bg-white/90 p-6 shadow-sm ring-1 ring-slate-100 transition hover:-translate-y-1 hover:shadow-md" style="animation-delay: 0.08s;" aria-labelledby="visi-title">
+              <h3 id="visi-title" class="text-xl font-semibold text-[#0F3D2E]">Visi</h3>
+              <p class="content-paragraph mt-4 leading-7 text-slate-700">
+                Menjadi pesantren mahasiswa yang membentuk generasi berilmu,
+                berakhlak, mandiri, dan siap berkontribusi untuk umat.
+              </p>
+            </section>
+
+            <section class="page-animate rounded-xl bg-white/90 p-6 shadow-sm ring-1 ring-slate-100 transition hover:-translate-y-1 hover:shadow-md" style="animation-delay: 0.16s;" aria-labelledby="misi-title">
+              <h3 id="misi-title" class="text-xl font-semibold text-[#0F3D2E]">Misi</h3>
+              <ul class="mt-4 space-y-3 leading-7 text-slate-700">
+                <li>Membina pemahaman dasar keislaman secara bertahap.</li>
+                <li>Menumbuhkan adab, disiplin, dan kebiasaan ibadah harian.</li>
+                <li>Mendorong pengembangan keterampilan mahasiswa.</li>
+                <li>Menguatkan kepedulian melalui kegiatan sosial dan dakwah.</li>
+              </ul>
+            </section>
+          </div>
+        </div>
+      </section>
+
+      <section id="program" class="section-glow border-b border-slate-100 bg-gradient-to-br from-white via-[#F8FBFA] to-[#EEF5F6] py-20" aria-labelledby="program-title">
+        <div class="mx-auto grid max-w-6xl gap-12 px-6 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
+          <section class="page-animate" aria-labelledby="keunggulan-title">
+            <h2 id="keunggulan-title" class="text-3xl font-bold text-[#0F3D2E] md:text-4xl">
+              Keunggulan
+            </h2>
+            <ul class="mt-8 space-y-5 text-lg leading-8 text-slate-700">
+              <li class="flex gap-4">
+                <span class="mt-1 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#6FBF73]/15 text-sm font-bold text-[#0F3D2E]">&check;</span>
+                <span>Dekat dengan Kampus IPB Dramaga.</span>
+              </li>
+              <li class="flex gap-4">
+                <span class="mt-1 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#6FBF73]/15 text-sm font-bold text-[#0F3D2E]">&check;</span>
+                <span>Suasana belajar yang kondusif untuk mahasiswa.</span>
+              </li>
+              <li class="flex gap-4">
+                <span class="mt-1 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#6FBF73]/15 text-sm font-bold text-[#0F3D2E]">&check;</span>
+                <span>Pembinaan keislaman yang praktis dan terjadwal.</span>
+              </li>
+              <li class="flex gap-4">
+                <span class="mt-1 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#6FBF73]/15 text-sm font-bold text-[#0F3D2E]">&check;</span>
+                <span>Komunitas santri yang saling mendukung.</span>
+              </li>
+              <li class="flex gap-4">
+                <span class="mt-1 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#6FBF73]/15 text-sm font-bold text-[#0F3D2E]">&check;</span>
+                <span>Ruang bertumbuh dalam ilmu, karakter, dan kepemimpinan.</span>
+              </li>
+            </ul>
+          </section>
+
+          <section class="page-animate" style="animation-delay: 0.14s;" aria-labelledby="program-title">
+            <h2 id="program-title" class="text-3xl font-bold text-[#0F3D2E] md:text-4xl">
+              Program
+            </h2>
+
+            <div class="mt-8 grid gap-5 sm:grid-cols-2">
+              <section class="page-animate rounded-xl border border-slate-100 bg-white/90 p-5 shadow-sm transition hover:-translate-y-1 hover:shadow-md hover:ring-1 hover:ring-[#6FBF73]/30" style="animation-delay: 0.2s;" aria-labelledby="kajian-dasar-title">
+                <h3 id="kajian-dasar-title" class="text-lg font-semibold text-[#0F3D2E]">
+                  Kajian Dasar
+                </h3>
+                <ul class="mt-3 space-y-2 leading-7 text-slate-700">
+                  <li>Aqidah</li>
+                  <li>Fiqih ibadah</li>
+                  <li>Adab dan akhlak</li>
+                  <li>Tahsin Al-Qur'an</li>
+                </ul>
+              </section>
+
+              <section class="page-animate rounded-xl border border-slate-100 bg-white/90 p-5 shadow-sm transition hover:-translate-y-1 hover:shadow-md hover:ring-1 hover:ring-[#6FBF73]/30" style="animation-delay: 0.26s;" aria-labelledby="kajian-tematik-title">
+                <h3 id="kajian-tematik-title" class="text-lg font-semibold text-[#0F3D2E]">
+                  Kajian Tematik
+                </h3>
+                <ul class="mt-3 space-y-2 leading-7 text-slate-700">
+                  <li>Kajian sirah</li>
+                  <li>Kajian pemikiran Islam</li>
+                  <li>Kajian keluarga dan masyarakat</li>
+                  <li>Diskusi isu kontemporer</li>
+                </ul>
+              </section>
+
+              <section class="page-animate rounded-xl border border-slate-100 bg-white/90 p-5 shadow-sm transition hover:-translate-y-1 hover:shadow-md hover:ring-1 hover:ring-[#6FBF73]/30" style="animation-delay: 0.32s;" aria-labelledby="skill-title">
+                <h3 id="skill-title" class="text-lg font-semibold text-[#0F3D2E]">
+                  Pengembangan Skill
+                </h3>
+                <ul class="mt-3 space-y-2 leading-7 text-slate-700">
+                  <li>Public speaking</li>
+                  <li>Kepemimpinan dan organisasi</li>
+                  <li>Manajemen waktu mahasiswa</li>
+                  <li>Keterampilan dakwah digital</li>
+                </ul>
+              </section>
+
+              <section class="page-animate rounded-xl border border-slate-100 bg-white/90 p-5 shadow-sm transition hover:-translate-y-1 hover:shadow-md hover:ring-1 hover:ring-[#6FBF73]/30" style="animation-delay: 0.38s;" aria-labelledby="pengabdian-title">
+                <h3 id="pengabdian-title" class="text-lg font-semibold text-[#0F3D2E]">
+                  Pengabdian Masyarakat
+                </h3>
+                <ul class="mt-3 space-y-2 leading-7 text-slate-700">
+                  <li>Kegiatan sosial di sekitar pesantren.</li>
+                  <li>Pembinaan masyarakat dan remaja.</li>
+                  <li>Kolaborasi dakwah dengan komunitas lokal.</li>
+                </ul>
+              </section>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <section class="section-glow bg-gradient-to-br from-white via-[#F9FAFB] to-[#F2F7F4] py-20" aria-labelledby="guru-title">
+        <div class="mx-auto max-w-6xl px-6">
+          <h2 id="guru-title" class="page-animate text-3xl font-bold text-[#0F3D2E] md:text-4xl">
+            Dewan Guru
+          </h2>
+          <ul class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <li class="page-animate rounded-xl border border-slate-100 bg-white p-5 font-medium text-[#0F3D2E] shadow-sm" style="animation-delay: 0.08s;">
+              Ustadz Nama Guru 1
+            </li>
+            <li class="page-animate rounded-xl border border-slate-100 bg-white p-5 font-medium text-[#0F3D2E] shadow-sm" style="animation-delay: 0.14s;">
+              Ustadz Nama Guru 2
+            </li>
+            <li class="page-animate rounded-xl border border-slate-100 bg-white p-5 font-medium text-[#0F3D2E] shadow-sm" style="animation-delay: 0.2s;">
+              Ustadz Nama Guru 3
+            </li>
+            <li class="page-animate rounded-xl border border-slate-100 bg-white p-5 font-medium text-[#0F3D2E] shadow-sm" style="animation-delay: 0.26s;">
+              Ustadz Nama Guru 4
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="fasilitas" class="section-glow border-y border-slate-100 bg-gradient-to-br from-[#F7FBF8] via-white to-[#F1F8F5] py-20" aria-labelledby="fasilitas-title">
+        <div class="mx-auto grid max-w-6xl gap-12 px-6 lg:grid-cols-[1.05fr_0.95fr] lg:items-center">
+          <div class="page-animate" style="animation-delay: 0.08s;">
+            <div class="relative overflow-hidden rounded-3xl border border-slate-100 bg-white shadow-md">
+              <div class="facility-slide is-active">
+                <img
+                  src="assets/ngaji-mahad-jawi.jpg"
+                  alt="Ruang kajian Ma'had Jawi"
+                  class="h-80 w-full object-cover md:h-[28rem]"
+                >
+                <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0F3D2E]/80 to-transparent p-6 text-white">
+                  <p class="text-sm font-semibold uppercase tracking-wide text-white/80">Fasilitas</p>
+                  <p class="mt-1 text-xl font-bold">Ruang Kajian</p>
+                </div>
+              </div>
+
+              <div class="facility-slide">
+                <img
+                  src="assets/ipb-university-koin-kebanggaan.jfif"
+                  alt="Akses lingkungan Kampus IPB Dramaga"
+                  class="h-80 w-full object-cover md:h-[28rem]"
+                >
+                <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0F3D2E]/80 to-transparent p-6 text-white">
+                  <p class="text-sm font-semibold uppercase tracking-wide text-white/80">Fasilitas</p>
+                  <p class="mt-1 text-xl font-bold">Dekat Kampus IPB</p>
+                </div>
+              </div>
+
+              <div class="facility-slide">
+                <img
+                  src="assets/logo-mahad-jawi-ipb.png"
+                  alt="Identitas Ma'had Jawi"
+                  class="h-80 w-full bg-white object-contain p-16 md:h-[28rem]"
+                >
+                <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0F3D2E]/80 to-transparent p-6 text-white">
+                  <p class="text-sm font-semibold uppercase tracking-wide text-white/80">Fasilitas</p>
+                  <p class="mt-1 text-xl font-bold">Lingkungan Pesantren</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-5 flex items-center justify-between">
+              <button
+                type="button"
+                class="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#0F3D2E] text-xl font-semibold text-[#0F3D2E] transition hover:-translate-x-0.5 hover:bg-[#0F3D2E] hover:text-white"
+                data-facility-prev
+                aria-label="Lihat fasilitas sebelumnya"
+              >
+                &larr;
+              </button>
+              <div class="flex gap-2" aria-label="Indikator fasilitas">
+                <span class="facility-dot h-2.5 w-2.5 rounded-full bg-[#0F3D2E]"></span>
+                <span class="facility-dot h-2.5 w-2.5 rounded-full bg-slate-200"></span>
+                <span class="facility-dot h-2.5 w-2.5 rounded-full bg-slate-200"></span>
+              </div>
+              <button
+                type="button"
+                class="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#0F3D2E] text-xl font-semibold text-[#0F3D2E] transition hover:translate-x-0.5 hover:bg-[#0F3D2E] hover:text-white"
+                data-facility-next
+                aria-label="Lihat fasilitas berikutnya"
+              >
+                &rarr;
+              </button>
+            </div>
+          </div>
+
+          <div class="page-animate" style="animation-delay: 0.18s;">
+            <h2 id="fasilitas-title" class="text-3xl font-bold text-[#0F3D2E] md:text-4xl">
+              Fasilitas
+            </h2>
+            <p class="content-paragraph mt-5 max-w-2xl text-lg leading-8 text-slate-700">
+              Fasilitas Ma'had Jawi disiapkan untuk mendukung ritme belajar,
+              ibadah, dan kehidupan harian santri mahasiswa secara nyaman.
+            </p>
+            <ul class="mt-8 space-y-4 text-lg leading-8 text-slate-700">
+              <li class="flex gap-4">
+                <span class="mt-1 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#6FBF73]/15 text-sm font-bold text-[#0F3D2E]">&check;</span>
+                <span>Ruang kajian dan pembinaan santri.</span>
+              </li>
+              <li class="flex gap-4">
+                <span class="mt-1 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#6FBF73]/15 text-sm font-bold text-[#0F3D2E]">&check;</span>
+                <span>Lingkungan mukim yang tenang dan terarah.</span>
+              </li>
+              <li class="flex gap-4">
+                <span class="mt-1 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#6FBF73]/15 text-sm font-bold text-[#0F3D2E]">&check;</span>
+                <span>Akses dekat menuju Kampus IPB Dramaga.</span>
+              </li>
+              <li class="flex gap-4">
+                <span class="mt-1 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#6FBF73]/15 text-sm font-bold text-[#0F3D2E]">&check;</span>
+                <span>Ruang interaksi santri untuk belajar dan berdiskusi.</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="galeri" class="section-glow bg-gradient-to-br from-white via-[#F7FAF8] to-[#EEF7F1] py-20" aria-labelledby="galeri-title">
+        <div class="mx-auto max-w-6xl px-6">
+          <div class="page-animate max-w-3xl">
+            <h2 id="galeri-title" class="text-3xl font-bold text-[#0F3D2E] md:text-4xl">
+              Galeri
+            </h2>
+            <p class="content-paragraph mt-5 text-lg leading-8 text-slate-700">
+              Dokumentasi kegiatan Ma'had Jawi menampilkan suasana kajian,
+              kebersamaan santri, dan aktivitas pembinaan mahasiswa IPB.
+            </p>
+          </div>
+
+          <div class="mt-10 grid auto-rows-[14rem] gap-5 md:grid-cols-4">
+            <figure class="page-animate group relative overflow-hidden rounded-3xl bg-white shadow-md md:col-span-2 md:row-span-2" style="animation-delay: 0.08s;">
+              <img
+                src="assets/ngaji-mahad-jawi.jpg"
+                alt="Suasana kajian santri Ma'had Jawi"
+                class="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+              >
+              <figcaption class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0F3D2E]/80 to-transparent p-5 text-sm font-semibold text-white">
+                Kajian Santri
+              </figcaption>
+            </figure>
+
+            <figure class="page-animate group relative overflow-hidden rounded-3xl bg-white shadow-md md:col-span-2" style="animation-delay: 0.14s;">
+              <img
+                src="assets/ipb-university-koin-kebanggaan.jfif"
+                alt="Mahasiswa IPB University"
+                class="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+              >
+              <figcaption class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0F3D2E]/75 to-transparent p-5 text-sm font-semibold text-white">
+                Mahasiswa IPB
+              </figcaption>
+            </figure>
+
+            <a
+              class="page-animate group relative flex items-center justify-center overflow-hidden rounded-3xl bg-[#0F3D2E] p-6 text-white shadow-md transition hover:-translate-y-1 hover:shadow-lg md:col-span-2"
+              style="animation-delay: 0.2s;"
+              href="https://www.youtube.com/results?search_query=MA%27HAD%20JAWI"
+              aria-label="Lihat video kegiatan Ma'had Jawi di YouTube"
+            >
+              <div class="absolute inset-0 bg-gradient-to-br from-[#0F3D2E] via-[#185541] to-[#6FBF73]/80"></div>
+              <div class="relative text-center">
+                <span class="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-white text-[#0F3D2E] shadow-md transition group-hover:scale-105">
+                  <svg class="h-7 w-7 translate-x-0.5" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
+                    <path d="M8 5v14l11-7L8 5Z"></path>
+                  </svg>
+                </span>
+                <p class="mt-4 text-lg font-bold">Video Kegiatan</p>
+                <p class="mt-1 text-sm text-white/80">MA'HAD JAWI</p>
+              </div>
+            </a>
+
+            <figure class="page-animate group relative overflow-hidden rounded-3xl bg-white shadow-md" style="animation-delay: 0.26s;">
+              <img
+                src="assets/logo-mahad-jawi-ipb.png"
+                alt="Logo Ma'had Jawi"
+                class="h-full w-full bg-white object-contain p-10 transition duration-500 group-hover:scale-105"
+              >
+            </figure>
+
+            <figure class="page-animate group relative overflow-hidden rounded-3xl bg-white shadow-md" style="animation-delay: 0.32s;">
+              <img
+                src="assets/ngaji-mahad-jawi.jpg"
+                alt="Dokumentasi pembinaan Ma'had Jawi"
+                class="h-full w-full object-cover object-bottom transition duration-500 group-hover:scale-105"
+              >
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section id="pendaftaran" class="section-glow bg-gradient-to-br from-white via-[#F6FBF7] to-[#EAF6EE] py-20" aria-labelledby="pendaftaran-title">
+        <div class="mx-auto max-w-3xl px-6 text-center">
+          <h2 id="pendaftaran-title" class="page-animate text-3xl font-bold text-[#0F3D2E] md:text-4xl">
+            Pendaftaran
+          </h2>
+          <p class="content-paragraph page-animate mt-5 text-lg leading-8 text-slate-700" style="animation-delay: 0.12s;">
+            Tertarik menjadi bagian dari Ma'had Jawi? Hubungi tim kami untuk
+            mendapatkan respons cepat, konsultasi yang mudah, dan informasi
+            pendaftaran yang lengkap.
+          </p>
+          <p class="page-animate mt-8" style="animation-delay: 0.22s;">
+            <a
+              class="inline-flex items-center justify-center rounded-xl bg-[#0F3D2E] px-7 py-3 text-sm font-semibold text-white shadow-md transition hover:scale-[1.02] hover:bg-[#0b3024] hover:shadow-lg"
+              href="https://wa.me/6281548082950"
+            >
+              Konsultasi &amp; Daftar via WhatsApp
+            </a>
+          </p>
+        </div>
+      </section>
+
+      <section id="kontak" class="section-glow bg-gradient-to-br from-white via-[#FAFBFC] to-[#EEF7F1] py-20" aria-labelledby="kontak-title">
+        <div class="mx-auto max-w-6xl px-6">
+          <div class="page-animate max-w-3xl">
+            <h2 id="kontak-title" class="text-3xl font-bold text-[#0F3D2E] md:text-4xl">
+              Kontak
+            </h2>
+            <p class="content-paragraph mt-5 text-lg leading-8 text-slate-700">
+              Hubungi Ma'had Jawi untuk konsultasi pendaftaran, informasi program,
+              atau jadwal kunjungan calon santri.
+            </p>
+          </div>
+
+          <div class="mt-10 grid gap-6 lg:grid-cols-3">
+            <address class="page-animate rounded-3xl border border-slate-100 bg-white/90 p-6 not-italic shadow-sm" style="animation-delay: 0.08s;">
+              <p class="text-sm font-semibold uppercase tracking-wide text-[#6FBF73]">Alamat</p>
+              <p class="mt-3 leading-7 text-slate-700">
+                Kawasan Dramaga, Bogor, &plusmn;1,5 km dari Kampus IPB Dramaga.
+              </p>
+            </address>
+
+            <div class="page-animate rounded-3xl border border-slate-100 bg-white/90 p-6 shadow-sm" style="animation-delay: 0.16s;">
+              <p class="text-sm font-semibold uppercase tracking-wide text-[#6FBF73]">Respons Cepat</p>
+              <a class="mt-3 inline-flex text-lg font-bold text-[#0F3D2E] hover:underline" href="https://wa.me/6281548082950">
+                0815-4808-2950
+              </a>
+              <p class="mt-2 text-sm leading-6 text-slate-600">Konsultasi pendaftaran melalui WhatsApp.</p>
+            </div>
+
+            <div class="page-animate rounded-3xl border border-slate-100 bg-white/90 p-6 shadow-sm" style="animation-delay: 0.24s;">
+              <p class="text-sm font-semibold uppercase tracking-wide text-[#6FBF73]">Media Sosial</p>
+              <div class="mt-4 grid gap-3">
+                <a class="inline-flex items-center gap-3 rounded-xl border border-slate-100 px-4 py-3 text-sm font-semibold text-[#0F3D2E] transition hover:-translate-y-0.5 hover:shadow-md" href="https://wa.me/6281548082950" aria-label="WhatsApp Ma'had Jawi">
+                  <svg class="h-5 w-5" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12.04 2a9.86 9.86 0 0 0-8.45 14.92L2.5 22l5.21-1.03A9.86 9.86 0 1 0 12.04 2Zm0 1.8a8.06 8.06 0 1 1 0 16.12c-1.3 0-2.57-.31-3.72-.91l-.29-.15-3.25.64.68-3.15-.18-.31A8.06 8.06 0 0 1 12.04 3.8Zm-3.3 3.96c-.18 0-.47.07-.72.34-.25.28-.95.93-.95 2.26s.98 2.63 1.12 2.81c.14.18 1.9 3.03 4.72 4.13 2.34.92 2.82.74 3.33.69.51-.05 1.65-.67 1.88-1.32.23-.65.23-1.21.16-1.33-.07-.12-.25-.19-.53-.33-.28-.14-1.65-.81-1.9-.9-.26-.1-.45-.14-.64.14-.19.28-.73.9-.9 1.09-.16.18-.33.21-.61.07-.28-.14-1.18-.43-2.24-1.37-.83-.74-1.39-1.65-1.55-1.93-.16-.28-.02-.43.12-.57.13-.12.28-.33.42-.49.14-.16.19-.28.28-.47.09-.19.05-.35-.02-.49-.07-.14-.62-1.53-.88-2.09-.23-.5-.47-.51-.64-.52h-.53Z"></path></svg>
+                  WhatsApp
+                </a>
+                <a class="inline-flex items-center gap-3 rounded-xl border border-slate-100 px-4 py-3 text-sm font-semibold text-[#0F3D2E] transition hover:-translate-y-0.5 hover:shadow-md" href="https://www.instagram.com/mahadjawi" aria-label="Instagram Ma'had Jawi">
+                  <svg class="h-5 w-5" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="16" height="16" rx="5"></rect><circle cx="12" cy="12" r="3.4"></circle><circle cx="16.8" cy="7.2" r="0.8" fill="currentColor" stroke="none"></circle></svg>
+                  @mahadjawi
+                </a>
+                <a class="inline-flex items-center gap-3 rounded-xl border border-slate-100 px-4 py-3 text-sm font-semibold text-[#0F3D2E] transition hover:-translate-y-0.5 hover:shadow-md" href="https://www.youtube.com/results?search_query=MA%27HAD%20JAWI" aria-label="YouTube Ma'had Jawi">
+                  <svg class="h-5 w-5" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M21.58 7.19a2.73 2.73 0 0 0-1.92-1.93C17.96 4.8 12 4.8 12 4.8s-5.96 0-7.66.46a2.73 2.73 0 0 0-1.92 1.93A28.39 28.39 0 0 0 2 12a28.39 28.39 0 0 0 .42 4.81 2.73 2.73 0 0 0 1.92 1.93c1.7.46 7.66.46 7.66.46s5.96 0 7.66-.46a2.73 2.73 0 0 0 1.92-1.93A28.39 28.39 0 0 0 22 12a28.39 28.39 0 0 0-.42-4.81ZM10 15.2V8.8l5.2 3.2L10 15.2Z"></path></svg>
+                  MA'HAD JAWI
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="section-glow border-t border-slate-100 bg-gradient-to-br from-white via-[#F7FAF8] to-[#EEF7F1] py-14 text-sm text-slate-500">
+      <div class="page-animate mx-auto max-w-6xl px-6">
+        <div class="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
+          <div>
+            <div class="flex items-center gap-3">
+              <img
+                src="assets/logo-mahad-jawi-ipb.png"
+                alt="Logo Ma'had Jawi IPB"
+                class="h-12 w-12 rounded-full object-contain"
+              >
+              <div>
+                <p class="text-base font-bold text-[#0F3D2E]">Ma'had Jawi IPB</p>
+                <p class="mt-1 text-sm">Pesantren mahasiswa IPB.</p>
+              </div>
+            </div>
+
+            <p class="content-paragraph mt-6 max-w-md leading-7">
+              Pondok Pesantren Mahasiswa Ma'had Jawi IPB berfokus pada pembinaan
+              ilmu, adab, dan pengabdian bagi mahasiswa di kawasan Dramaga.
+            </p>
+
+            <div class="mt-8 grid gap-6 sm:grid-cols-2">
+              <div>
+                <p class="font-semibold text-[#0F3D2E]">Navigasi</p>
+                <ul class="mt-3 space-y-2">
+                  <li><a class="transition hover:text-[#0F3D2E]" href="#profil">Profil</a></li>
+                  <li><a class="transition hover:text-[#0F3D2E]" href="#program">Program</a></li>
+                  <li><a class="transition hover:text-[#0F3D2E]" href="#fasilitas">Fasilitas</a></li>
+                  <li><a class="transition hover:text-[#0F3D2E]" href="#galeri">Galeri</a></li>
+                </ul>
+              </div>
+              <div>
+                <p class="font-semibold text-[#0F3D2E]">Kontak Cepat</p>
+                <ul class="mt-3 space-y-2">
+                  <li><a class="transition hover:text-[#0F3D2E]" href="https://wa.me/6281548082950">WhatsApp</a></li>
+                  <li><a class="transition hover:text-[#0F3D2E]" href="https://www.instagram.com/mahadjawi">Instagram</a></li>
+                  <li><a class="transition hover:text-[#0F3D2E]" href="https://www.youtube.com/results?search_query=MA%27HAD%20JAWI">YouTube</a></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="overflow-hidden rounded-3xl border border-slate-100 bg-white shadow-sm">
+            <div class="border-b border-slate-100 px-5 py-4">
+              <p class="font-semibold text-[#0F3D2E]">Lokasi Ma'had Jawi</p>
+              <p class="mt-1 text-sm text-slate-500">Kawasan Dramaga, Bogor</p>
+            </div>
+            <iframe
+              src="https://www.google.com/maps?q=Pondok%20Pesantren%20Mahasiswa%20Mahad%20Jawi%20IPB&output=embed"
+              title="Peta Pondok Pesantren Mahasiswa Ma'had Jawi IPB"
+              class="h-80 w-full"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+            ></iframe>
+          </div>
+        </div>
+
+        <div class="mt-10 border-t border-slate-200 pt-6 text-center text-xs text-slate-500 sm:flex sm:items-center sm:justify-between sm:text-left">
+          <p>&copy; 2026 Pondok Pesantren Mahasiswa Ma'had Jawi IPB.</p>
+          <p class="mt-2 sm:mt-0">Dibangun untuk informasi pendaftaran dan profil pesantren mahasiswa IPB.</p>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      const mobileMenuButton = document.querySelector("[data-mobile-menu-button]");
+      const mobileMenu = document.querySelector("[data-mobile-menu]");
+      const menuOpenIcons = document.querySelectorAll("[data-menu-icon-open]");
+      const menuCloseIcons = document.querySelectorAll("[data-menu-icon-close]");
+
+      function setMobileMenu(open) {
+        mobileMenu?.classList.toggle("hidden", !open);
+        mobileMenuButton?.setAttribute("aria-expanded", String(open));
+        menuOpenIcons.forEach((icon) => icon.classList.toggle("hidden", open));
+        menuCloseIcons.forEach((icon) => icon.classList.toggle("hidden", !open));
+      }
+
+      mobileMenuButton?.addEventListener("click", () => {
+        const isOpen = mobileMenuButton.getAttribute("aria-expanded") === "true";
+        setMobileMenu(!isOpen);
+      });
+
+      mobileMenu?.querySelectorAll("a").forEach((link) => {
+        link.addEventListener("click", () => setMobileMenu(false));
+      });
+
+      window.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") {
+          setMobileMenu(false);
+        }
+      });
+
+      window.addEventListener("resize", () => {
+        if (window.matchMedia("(min-width: 1024px)").matches) {
+          setMobileMenu(false);
+        }
+      });
+
+      const animatedElements = document.querySelectorAll(".page-animate");
+
+      if ("IntersectionObserver" in window) {
+        const revealObserver = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("is-visible");
+                revealObserver.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.18 }
+        );
+
+        animatedElements.forEach((element) => revealObserver.observe(element));
+      } else {
+        animatedElements.forEach((element) => element.classList.add("is-visible"));
+      }
+
+      const facilitySlides = document.querySelectorAll(".facility-slide");
+      const facilityDots = document.querySelectorAll(".facility-dot");
+      const facilityPrev = document.querySelector("[data-facility-prev]");
+      const facilityNext = document.querySelector("[data-facility-next]");
+      const facilityCarousel = document.querySelector("#fasilitas .rounded-3xl");
+      let activeFacility = 0;
+      let touchStartX = 0;
+
+      function showFacilitySlide(index) {
+        activeFacility = (index + facilitySlides.length) % facilitySlides.length;
+
+        facilitySlides.forEach((slide, slideIndex) => {
+          slide.classList.toggle("is-active", slideIndex === activeFacility);
+        });
+
+        facilityDots.forEach((dot, dotIndex) => {
+          dot.classList.toggle("bg-[#0F3D2E]", dotIndex === activeFacility);
+          dot.classList.toggle("bg-slate-200", dotIndex !== activeFacility);
+        });
+      }
+
+      facilityPrev?.addEventListener("click", () => showFacilitySlide(activeFacility - 1));
+      facilityNext?.addEventListener("click", () => showFacilitySlide(activeFacility + 1));
+
+      facilityCarousel?.addEventListener("touchstart", (event) => {
+        touchStartX = event.touches[0].clientX;
+      });
+
+      facilityCarousel?.addEventListener("touchend", (event) => {
+        const touchEndX = event.changedTouches[0].clientX;
+        const distance = touchEndX - touchStartX;
+
+        if (Math.abs(distance) > 48) {
+          showFacilitySlide(activeFacility + (distance < 0 ? 1 : -1));
+        }
+      });
+    </script>
+  </body>
+</html>
